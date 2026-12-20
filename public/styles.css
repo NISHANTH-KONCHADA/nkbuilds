@@ -329,8 +329,23 @@ section[id] {
   stroke-linejoin: round;
 }
 
+.cat {
+  cursor: pointer;
+  transition: transform 0.4s var(--ease);
+}
+
+.cat.meow {
+  transform: rotate(-9deg) scale(1.08);
+}
+
+.pupil {
+  fill: var(--text);
+  stroke: none;
+  transform: translate(var(--look-x, 0), var(--look-y, 0));
+  transition: transform 0.12s linear;
+}
+
 .cat-eye {
-  stroke-width: 4;
   transform-origin: 48px 49px;
   animation: blink 5s infinite;
 }
@@ -554,7 +569,12 @@ section[id] {
   }
 
   .top nav {
-    gap: 16px;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+  }
+
+  .jump kbd {
+    display: none;
   }
 
   .log > li,
@@ -609,4 +629,101 @@ section[id] {
   * {
     transition: none !important;
   }
+}
+
+.jump {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--faint);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.jump:hover {
+  color: var(--text);
+}
+
+.jump kbd,
+.palette kbd {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font: 11px/1.5 var(--mono);
+}
+
+.palette {
+  width: min(520px, 100% - 32px);
+  margin-top: 14vh;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 30px 80px rgba(18, 18, 17, 0.18);
+}
+
+.palette::backdrop {
+  background: rgba(244, 242, 238, 0.7);
+  backdrop-filter: blur(6px);
+}
+
+.palette input {
+  width: 100%;
+  padding: 16px 18px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+
+.palette ul {
+  max-height: 46vh;
+  margin: 0;
+  padding: 6px;
+  overflow: auto;
+  list-style: none;
+}
+
+.palette li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.palette li span {
+  color: var(--faint);
+  font: 12px/1.9 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.palette li[aria-selected='true'] {
+  background: var(--bg);
+}
+
+.palette li[aria-selected='true']::before {
+  content: '';
+  position: absolute;
+  width: 3px;
+  height: 20px;
+  margin: 2px 0 0 -12px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.palette p {
+  margin: 0;
+  padding: 18px;
+  color: var(--faint);
+  font-size: 14px;
 }

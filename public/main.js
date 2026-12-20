@@ -4,7 +4,7 @@ const REVEAL_MS = 700
 const SOUND_KEY = 'nk-sound'
 const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 
-const SOUNDS = ['tap', 'toggle', 'success', 'error']
+const SOUNDS = ['tap', 'toggle', 'success', 'error', 'meow']
 const VOLUME = 0.22
 
 const feedback = {
@@ -39,6 +39,9 @@ const feedback = {
   },
   error() {
     void this.play('error', 28)
+  },
+  meow() {
+    void this.play('meow', [20, 40, 20])
   },
 }
 
@@ -165,14 +168,139 @@ function soundToggle(button) {
   button.hidden = false
 }
 
+function billu(cat) {
+  const MAX_LOOK = 2.6
+  const MEOW_MS = 700
+  if (!still) {
+    window.addEventListener('pointermove', (event) => {
+      const box = cat.getBoundingClientRect()
+      const x = event.clientX - (box.left + box.width / 2)
+      const y = event.clientY - (box.top + box.height / 2)
+      const reach = Math.min(1, Math.hypot(x, y) / 220)
+      const angle = Math.atan2(y, x)
+      cat.style.setProperty('--look-x', `${(Math.cos(angle) * reach * MAX_LOOK).toFixed(2)}px`)
+      cat.style.setProperty('--look-y', `${(Math.sin(angle) * reach * MAX_LOOK).toFixed(2)}px`)
+    })
+  }
+  const meow = () => {
+    feedback.meow()
+    cat.classList.add('meow')
+    window.setTimeout(() => cat.classList.remove('meow'), MEOW_MS)
+  }
+  cat.addEventListener('click', meow)
+  cat.addEventListener('keydown', (event) => (event.key === 'Enter' || event.key === ' ') && (event.preventDefault(), meow()))
+}
+
+async function paletteItems() {
+  let page = document
+  if (!page.querySelector('.build-name')) {
+    try {
+      page = new DOMParser().parseFromString(await (await fetch('/')).text(), 'text/html')
+    } catch {}
+  }
+  const builds = [...page.querySelectorAll('.build-name')].map((link) => ({ label: link.textContent, kind: 'Build', href: link.href }))
+  return [
+    { label: 'Atelier', kind: 'Build', href: 'https://atelier.nkbuilds.live' },
+    ...builds,
+    { label: 'Build log', kind: 'Section', href: '/#log' },
+    { label: 'Billu corner', kind: 'Section', href: '/#billu' },
+    { label: 'Guestbook', kind: 'Section', href: '/#guestbook' },
+    { label: 'Uses', kind: 'Page', href: '/uses' },
+    { label: 'Portfolio', kind: 'Link', href: 'https://nishanthkonchada.dev' },
+    { label: 'GitHub', kind: 'Link', href: `https://github.com/${GITHUB_USER}` },
+    { label: 'Surprise me', kind: 'Random build', href: () => [{ href: 'https://atelier.nkbuilds.live' }, ...builds][Math.floor(Math.random() * (builds.length + 1))].href },
+  ]
+}
+
+function palette(nav) {
+  const dialog = document.createElement('dialog')
+  const input = document.createElement('input')
+  const list = document.createElement('ul')
+  const empty = document.createElement('p')
+  const opener = document.createElement('button')
+  let items = []
+  let shown = []
+  let active = 0
+
+  dialog.className = 'palette'
+  input.placeholder = 'Jump to a build or section'
+  input.setAttribute('aria-label', 'Jump to a build or section')
+  list.setAttribute('role', 'listbox')
+  empty.textContent = 'Nothing matches that.'
+  opener.type = 'button'
+  opener.className = 'jump'
+  opener.innerHTML = 'Jump<kbd>/</kbd>'
+  dialog.append(input, list, empty)
+  document.body.append(dialog)
+  nav.append(opener)
+
+  const go = (item) => {
+    dialog.close()
+    feedback.success()
+    window.location.href = typeof item.href === 'function' ? item.href() : item.href
+  }
+  const draw = () => {
+    const words = input.value.trim().toLowerCase()
+    shown = items.filter((item) => `${item.label} ${item.kind}`.toLowerCase().includes(words))
+    active = Math.min(active, Math.max(0, shown.length - 1))
+    empty.hidden = shown.length > 0
+    list.replaceChildren(
+      ...shown.map((item, index) => {
+        const row = document.createElement('li')
+        const kind = document.createElement('span')
+        row.setAttribute('role', 'option')
+        row.setAttribute('aria-selected', String(index === active))
+        row.textContent = item.label
+        kind.textContent = item.kind
+        row.append(kind)
+        row.addEventListener('click', () => go(item))
+        return row
+      }),
+    )
+    list.children[active]?.scrollIntoView({ block: 'nearest' })
+  }
+  const open = async () => {
+    if (dialog.open) return
+    if (items.length === 0) items = await paletteItems()
+    input.value = ''
+    active = 0
+    draw()
+    dialog.showModal()
+  }
+
+  opener.addEventListener('click', open)
+  input.addEventListener('input', () => {
+    active = 0
+    draw()
+  })
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault()
+      active = (active + (event.key === 'ArrowDown' ? 1 : -1) + shown.length) % Math.max(1, shown.length)
+      draw()
+    }
+    if (event.key === 'Enter' && shown[active]) go(shown[active])
+  })
+  dialog.addEventListener('click', (event) => event.target === dialog && dialog.close())
+  window.addEventListener('keydown', (event) => {
+    const typing = event.target.closest?.('input, textarea')
+    if ((event.key === '/' && !typing) || (event.key.toLowerCase() === 'k' && (event.ctrlKey || event.metaKey))) {
+      event.preventDefault()
+      void open()
+    }
+  })
+}
+
 const find = (selector) => document.querySelector(selector)
 const when = (selector, task) => find(selector) && task(find(selector))
 
 document.addEventListener('pointerdown', (event) => {
-  if (event.target.closest('a, button') && !event.target.closest('.sound')) feedback.tap()
+  if (event.target.closest('a, button, .palette li') && !event.target.closest('.sound')) feedback.tap()
 })
 when('.live', liveStatus)
 when('.visitor', countVisit)
 when('#guestbook', guestbook)
 when('.sound', soundToggle)
+when('.cat', billu)
+when('.top nav', palette)
 reveal([...document.querySelectorAll('.featured, .build, .log > li, .billu, .uses > div')])

@@ -22,6 +22,7 @@ The site at https://nkbuilds.live: Nishanth Konchada's projects that can be open
 - Guestbook messages are shown to everyone, so they are always inserted as text, never as HTML. `problemWith` in the Worker refuses links, markup, junk and a list of blocked words; a hidden field catches simple bots; one address may post 3 times a day, 30 seconds apart. Extend `test/filter.test.js` when changing the filter.
 - The guestbook keeps a salted hash of the poster's IP address for the rate limit and clears it after two days. Do not store the address itself or anything else about visitors.
 - The visitor number is a counter plus a cookie holding that visitor's own number. It counts browsers, not people.
+- Billu's eyes follow the pointer and a tap plays a meow. `/` or Ctrl+K opens a jump menu built from the builds list on the home page, so a new build appears there by itself.
 - The sounds in `public/sounds/` were generated with earshot (MIT, https://github.com/Leonxlnx/earshot). Keep them short and quiet, and keep the Sound toggle in the footer.
 - The font in `public/fonts/` is Inter, under the SIL Open Font License.
 - Projects hosted under this domain get a subdomain, for example `atelier.nkbuilds.live`.
