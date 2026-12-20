@@ -1,7 +1,11 @@
 {
   "name": "nkbuilds",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "public", "not_found_handling": "404-page" },
+  "assets": { "directory": "public", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "nkbuilds", "database_id": "e02f4f0b-f79c-4fac-89ac-77f52eca6cc4", "migrations_dir": "migrations" }
+  ],
   "workers_dev": false,
   "routes": [{ "pattern": "nkbuilds.live", "custom_domain": true }]
 }

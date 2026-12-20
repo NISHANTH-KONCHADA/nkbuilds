@@ -17,6 +17,9 @@
     <header class="top">
       <a class="mark" href="/">nk builds</a>
       <nav>
+        <a href="#log">Log</a>
+        <a href="/uses">Uses</a>
+        <a href="#guestbook">Guestbook</a>
         <a href="https://nishanthkonchada.dev">Portfolio</a>
         <a href="https://github.com/NISHANTH-KONCHADA">GitHub</a>
       </nav>
@@ -101,11 +104,55 @@
           </li>
         </ul>
       </section>
+
+      <section id="log" aria-labelledby="log-title">
+        <h2 id="log-title" class="section-title">Build log</h2>
+        <ol class="log">
+          <li>
+            <time datetime="2026-12-14">Week of 14 Dec 2026</time>
+            <ul>
+              <li><strong>Atelier</strong> got public share links for resumes and moved to <a href="https://atelier.nkbuilds.live">atelier.nkbuilds.live</a>.</li>
+              <li><strong>SaleStorm</strong>, an AI SRE agent for winter-sale traffic storms, built for Winter Hacks. <a href="https://github.com/NISHANTH-KONCHADA/salestorm">Source</a></li>
+              <li><strong>nk.timeline</strong>, a page for my edits.</li>
+            </ul>
+          </li>
+        </ol>
+      </section>
+
+      <section id="billu" class="billu" aria-labelledby="billu-title">
+        <svg class="cat" viewBox="0 0 96 96" role="img" aria-label="Billu, drawn as a cat">
+          <path d="M20 44 16 14l22 14M76 44l4-30-22 14" />
+          <path d="M18 50c0-16 13-26 30-26s30 10 30 26-13 30-30 30-30-14-30-30Z" />
+          <path class="cat-eye" d="M36 46v6M60 46v6" />
+          <path class="cat-nose" d="M45 58h6l-3 4Z" />
+          <path d="M48 62v4m0 0c-2 3-6 3-8 1m8-1c2 3 6 3 8 1M30 60l-16-3m16 8-15 3m51-11 16-3m-16 8 15 3" />
+        </svg>
+        <div>
+          <h2 id="billu-title">Billu corner</h2>
+          <p>Billu is my AI assistant, and helps me build what you see on this site.</p>
+        </div>
+      </section>
+
+      <section id="guestbook" aria-labelledby="guestbook-title">
+        <h2 id="guestbook-title" class="section-title">Guestbook</h2>
+        <form class="sign">
+          <input name="name" maxlength="30" placeholder="Name (optional)" autocomplete="nickname" aria-label="Your name" />
+          <input name="message" maxlength="140" placeholder="Leave one line" autocomplete="off" aria-label="Your message" />
+          <input name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit" class="button primary">Sign</button>
+        </form>
+        <p class="sign-note" role="status"></p>
+        <ul class="entries"></ul>
+      </section>
     </main>
 
     <footer class="foot">
       <span>nk builds</span>
-      <span>Built by <a href="https://nishanthkonchada.dev">Nishanth Konchada</a></span>
+      <span class="visitor" hidden></span>
+      <span>
+        <button type="button" class="sound" hidden></button>
+        Built by <a href="https://nishanthkonchada.dev">Nishanth Konchada</a>
+      </span>
     </footer>
     <script type="module" src="/main.js"></script>
   </body>
