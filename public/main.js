@@ -18,11 +18,11 @@ async function liveStatus(element) {
     return response.json()
   }
   try {
-    const [user, [latest]] = await Promise.all([get(`users/${GITHUB_USER}`), get(`users/${GITHUB_USER}/repos?sort=pushed&per_page=1`)])
+    const [latest] = await get(`users/${GITHUB_USER}/repos?sort=pushed&per_page=1`)
     const link = document.createElement('a')
     link.href = latest.html_url
     link.textContent = latest.name
-    element.append(`${user.public_repos} public repos on GitHub. Last push: `, link, `, ${ago(new Date(latest.pushed_at))}.`)
+    element.append('Last push: ', link, `, ${ago(new Date(latest.pushed_at))}.`)
     element.hidden = false
   } catch {}
 }
@@ -42,10 +42,10 @@ function reveal(elements) {
     { threshold: 0.12 },
   )
   elements.forEach((element, index) => {
-    element.style.transitionDelay = `${(index % 3) * 70}ms`
+    element.style.transitionDelay = `${Math.min(index, 4) * 50}ms`
     observer.observe(element)
   })
 }
 
 liveStatus(document.querySelector('.live'))
-reveal([...document.querySelectorAll('.featured, .card')])
+reveal([...document.querySelectorAll('.featured, .build')])
