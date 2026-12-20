@@ -136,6 +136,10 @@ h1 {
 }
 
 .shot {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
   display: block;
   overflow: hidden;
   border: 1px solid var(--line);
