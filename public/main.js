@@ -1,6 +1,5 @@
 const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const GITHUB_USER = 'NISHANTH-KONCHADA'
-const REVEAL_MS = 700
 
 function ago(date) {
   const minutes = Math.max(1, Math.round((Date.now() - date.getTime()) / 60000))
@@ -27,25 +26,66 @@ async function liveStatus(element) {
   } catch {}
 }
 
-function reveal(elements) {
-  if (still) return
-  document.documentElement.classList.add('animated')
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const { isIntersecting, target } of entries) {
-        if (!isIntersecting) continue
-        target.classList.add('in')
-        observer.unobserve(target)
-        window.setTimeout(() => (target.style.transitionDelay = ''), REVEAL_MS)
-      }
-    },
-    { threshold: 0.12 },
-  )
-  elements.forEach((element, index) => {
-    element.style.transitionDelay = `${Math.min(index, 4) * 50}ms`
-    observer.observe(element)
-  })
+liveStatus(document.querySelector('.live'))
+
+let lenis = null
+
+function scrollToTarget(target) {
+  if (lenis) {
+    lenis.scrollTo(target, { offset: -20 })
+  } else {
+    target.scrollIntoView({ behavior: still ? 'auto' : 'smooth' })
+  }
 }
 
-liveStatus(document.querySelector('.live'))
-reveal([...document.querySelectorAll('.featured, .build')])
+if (!still) {
+  gsap.registerPlugin(ScrollTrigger)
+
+  lenis = new Lenis({ lerp: 0.09 })
+  lenis.on('scroll', ScrollTrigger.update)
+  gsap.ticker.add((time) => lenis.raf(time * 1000))
+  gsap.ticker.lagSmoothing(0)
+
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#"]')
+    if (!link) return
+    const target = document.querySelector(link.getAttribute('href'))
+    if (!target) return
+    event.preventDefault()
+    scrollToTarget(target)
+  })
+
+  const intro = document.querySelector('.intro')
+  gsap.from(intro.querySelectorAll('.kicker, h1, .lead'), {
+    y: 26,
+    opacity: 0,
+    duration: 0.7,
+    ease: 'power3.out',
+    stagger: 0.08,
+    delay: 0.05,
+  })
+
+  gsap.utils.toArray('.featured, .section-title').forEach((el) => {
+    gsap.from(el, {
+      y: 28,
+      opacity: 0,
+      duration: 0.7,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 88%' },
+    })
+  })
+
+  const builds = gsap.utils.toArray('.build')
+  if (builds.length) {
+    gsap.from(builds, {
+      y: 22,
+      opacity: 0,
+      duration: 0.55,
+      ease: 'power2.out',
+      stagger: 0.05,
+      scrollTrigger: { trigger: '.builds', start: 'top 85%' },
+    })
+  }
+
+  window.addEventListener('load', () => ScrollTrigger.refresh())
+}
