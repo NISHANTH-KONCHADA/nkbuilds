@@ -5,15 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Not found · nk builds</title>
     <meta name="robots" content="noindex" />
+    <script>
+      try {
+        if (localStorage.getItem('nk-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <header class="top">
-      <a class="mark" href="/">nk builds</a>
+    <header class="site-header">
+      <nav class="header-left" aria-label="Primary">
+        <a class="brand-link" href="/" aria-label="nk builds home">
+          <span class="brand-tile" aria-hidden="true">nk<span class="brand-dot">.</span></span>
+        </a>
+      </nav>
     </header>
-    <main class="missing">
-      <h1>Nothing here.</h1>
-      <a class="button primary" href="/">See the builds</a>
-    </main>
+    <div class="site-frame">
+      <div class="site-surface">
+        <main class="missing">
+          <p class="missing-code">404</p>
+          <h1>Nothing <em class="serif-accent">here.</em></h1>
+          <p class="missing-sub">That link doesn't match any page on nkbuilds.live.</p>
+          <a class="button primary" href="/">See the builds</a>
+        </main>
+      </div>
+    </div>
   </body>
 </html>

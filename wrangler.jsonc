@@ -1,7 +1,16 @@
 {
   "name": "nkbuilds",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "public", "not_found_handling": "404-page" },
+  "main": "worker.js",
+  "assets": {
+    "directory": "public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
   "workers_dev": false,
-  "routes": [{ "pattern": "nkbuilds.live", "custom_domain": true }]
+  "routes": [
+    { "pattern": "nkbuilds.live", "custom_domain": true },
+    { "pattern": "timeline.nkbuilds.live", "custom_domain": true }
+  ]
 }

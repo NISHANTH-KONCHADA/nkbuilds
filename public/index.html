@@ -11,102 +11,646 @@
     <meta property="og:url" content="https://nkbuilds.live/" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23121211'/%3E%3Cpath d='M9 22V10l7 12V10M19 10v12M24 10l-5 6 5 6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <script>
+      try {
+        var t = localStorage.getItem('nk-theme');
+        if (t === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <header class="top">
-      <a class="mark" href="/">nk builds</a>
-      <nav>
-        <a href="https://nishanthkonchada.dev">Portfolio</a>
-        <a href="https://github.com/NISHANTH-KONCHADA">GitHub</a>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <!-- Wide-viewport dot-grid gutters that softly illuminate near the pointer -->
+    <div class="frame-gutters" aria-hidden="true">
+      <div class="frame-gutters-inner">
+        <div class="gutter gutter-left">
+          <div class="gutter-fade">
+            <div class="gutter-dots"></div>
+            <div class="gutter-dots-lit" id="gutter-left-lit"></div>
+          </div>
+        </div>
+        <div class="gutter gutter-right">
+          <div class="gutter-fade">
+            <div class="gutter-dots"></div>
+            <div class="gutter-dots-lit" id="gutter-right-lit"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky tactile header anchored to the frame column -->
+    <header class="site-header">
+      <nav class="header-left" aria-label="Primary">
+        <a class="brand-link" href="#top" aria-label="nk builds home">
+          <span class="brand-tile" aria-hidden="true">nk<span class="brand-dot">.</span></span>
+        </a>
+
+        <svg class="branch-glyph" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="3" cy="4" r="1.25" fill="currentColor" stroke="none" />
+          <path d="M7.5 4H13M3 9v3h5" />
+          <circle cx="12.5" cy="12" r="1.25" class="branch-accent" stroke="none" />
+        </svg>
+
+        <div class="nav-tabs">
+          <a class="tab tab-accent" href="#builds">
+            <span class="tab-label">Builds</span>
+            <span class="tab-tile" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 4.5h4l1.5 1.5H14v6.5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z" />
+              </svg>
+            </span>
+          </a>
+          <a class="tab" href="#links">
+            <span class="tab-label">Links</span>
+          </a>
+          <a class="tab" href="#about">
+            <span class="tab-label">About</span>
+          </a>
+        </div>
       </nav>
+
+      <div class="header-right">
+        <button type="button" class="utility-btn k-trigger" id="palette-open" aria-label="Open command menu (Ctrl+K)" title="Command menu (⌘K)">
+          <span class="utility-face utility-kbd">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.25" />
+              <path d="m13 13-2.9-2.9" />
+            </svg>
+            <kbd>K</kbd>
+          </span>
+        </button>
+
+        <button type="button" class="utility-btn" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle theme">
+          <span class="utility-face">
+            <svg class="icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13.2 9.9A5.5 5.5 0 0 1 6.1 2.8a5.5 5.5 0 1 0 7.1 7.1Z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="8" cy="8" r="3" />
+              <path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1" />
+            </svg>
+          </span>
+        </button>
+
+        <a class="utility-btn gh-btn" href="https://github.com/NISHANTH-KONCHADA" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+          <span class="utility-face gh-face">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 1a7 7 0 0 0-2.21 13.64c.35.06.48-.15.48-.34v-1.2c-1.95.42-2.36-.94-2.36-.94-.32-.81-.78-1.03-.78-1.03-.64-.44.05-.43.05-.43.7.05 1.07.72 1.07.72.63 1.07 1.64.76 2.04.58.06-.45.24-.76.44-.94-1.56-.18-3.2-.78-3.2-3.47 0-.77.27-1.4.72-1.89-.07-.18-.31-.89.07-1.86 0 0 .59-.19 1.93.72a6.7 6.7 0 0 1 3.52 0c1.34-.91 1.93-.72 1.93-.72.38.97.14 1.68.07 1.86.45.49.72 1.12.72 1.89 0 2.7-1.64 3.29-3.21 3.46.25.22.48.65.48 1.31v1.94c0 .19.13.41.48.34A7 7 0 0 0 8 1Z" />
+            </svg>
+            <span id="gh-repo-pill" hidden></span>
+          </span>
+        </a>
+      </div>
     </header>
 
-    <main>
-      <section class="intro">
-        <p class="kicker">Nishanth Konchada</p>
-        <h1>Things I build,<br />running live.</h1>
-        <p class="lead">Every project here has a link you can open and use right now. Who I am and what I have worked on is at <a href="https://nishanthkonchada.dev">nishanthkonchada.dev</a>.</p>
-        <p class="live" hidden><span class="dot"></span></p>
-      </section>
+    <!-- Centered dashed-border editorial paper frame -->
+    <div class="site-frame">
+      <div class="site-surface">
+        <main id="main-content" class="stack">
+          <!-- Hero -->
+          <section id="top" class="hero">
+            <div class="masthead" aria-hidden="true">
+              <div class="masthead-grid"></div>
+              <div class="masthead-wash"></div>
+              <span class="masthead-tag">nkbuilds.live</span>
+            </div>
 
-      <section class="featured" aria-labelledby="atelier">
-        <video class="shot" controls playsinline preload="none" poster="/atelier-poster.jpg" width="1280" height="720" aria-label="Atelier launch video, 32 seconds, with narration and music">
-          <source src="/atelier-launch.mp4" type="video/mp4" />
-        </video>
-        <div class="about">
-          <p class="kicker">Latest build</p>
-          <h2 id="atelier">Atelier</h2>
-          <p class="tagline">Resumes, made to measure.</p>
-          <p>A workspace for LaTeX resumes. Keep one master resume and a record of everything you have done; for each job, an AI model writes a tailored version from those two sources, compiles it to PDF and shows what it changed. AI agents can use the same data over MCP.</p>
-          <ul class="tags">
-            <li>React</li>
-            <li>TypeScript</li>
-            <li>Cloudflare Workers</li>
-            <li>D1</li>
-            <li>LaTeX</li>
-            <li>MCP</li>
-          </ul>
-          <p class="actions">
-            <a class="button primary" href="https://atelier.nkbuilds.live">Open Atelier</a>
-            <a class="button" href="https://github.com/NISHANTH-KONCHADA/atelier">Source</a>
-          </p>
+            <div class="hero-body">
+              <div class="hero-row">
+                <div class="hero-id">
+                  <span class="hero-name">Nishanth Konchada</span>
+                  <span class="hero-wave" aria-hidden="true" title="pspspspsps!!">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7L12 3Z" />
+                    </svg>
+                  </span>
+                </div>
+
+                <span class="hero-sep" aria-hidden="true"></span>
+
+                <p class="hero-status" id="hero-status">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span id="hero-status-text">9 builds live</span>
+                </p>
+              </div>
+
+              <h1 class="hero-title">
+                Things I build,<br />
+                running <em class="serif-accent">live<span class="accent-dot">.</span></em>
+              </h1>
+
+              <p class="hero-lead">
+                Every project here has a link you can open and use right now. Who I am and what I work on is at
+                <a class="underline-link" href="https://nishanthkonchada.dev" target="_blank" rel="noopener noreferrer">nishanthkonchada.dev</a>.
+              </p>
+
+              <p class="live-push" id="live-push" hidden></p>
+            </div>
+          </section>
+
+          <!-- Featured Build -->
+          <section id="featured" class="section" aria-labelledby="featured-heading">
+            <aside class="side-note side-note-right" aria-hidden="true">
+              <span class="side-note-text">Start here</span>
+              <svg class="side-note-arrow" viewBox="0 0 72 52" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 4C8 22 24 41 59 38M50 30C53 34 57 37 61 38C57 40 53 42 49 46" />
+              </svg>
+            </aside>
+
+            <h2 id="featured-heading" class="section-heading">Latest build</h2>
+
+            <div class="section-pad">
+              <article class="featured-card" aria-labelledby="atelier">
+                <video
+                  class="shot"
+                  controls
+                  playsinline
+                  preload="none"
+                  poster="/atelier-poster.jpg"
+                  width="1280"
+                  height="720"
+                  aria-label="Atelier launch video, 32 seconds, with narration and music"
+                >
+                  <source src="/atelier-launch.mp4" type="video/mp4" />
+                </video>
+                <div class="about-featured">
+                  <div class="featured-head">
+                    <h3 id="atelier">Atelier</h3>
+                    <span class="status-pill status-pill-live">
+                      <span class="ping-dot" aria-hidden="true"></span>
+                      live
+                    </span>
+                  </div>
+                  <p class="tagline">Resumes, made to measure.</p>
+                  <p class="featured-desc">
+                    A workspace for LaTeX resumes. Keep one master resume and a record of everything you have done; for each job, an AI model writes a tailored version from those two sources, compiles it to PDF and shows what it changed. AI agents can use the same data over MCP.
+                  </p>
+                  <ul class="tags">
+                    <li>React</li>
+                    <li>TypeScript</li>
+                    <li>Cloudflare Workers</li>
+                    <li>D1</li>
+                    <li>LaTeX</li>
+                    <li>MCP</li>
+                  </ul>
+                  <p class="actions">
+                    <a class="button primary" href="https://atelier.nkbuilds.live" target="_blank" rel="noopener noreferrer">Open Atelier ↗</a>
+                    <a class="button" href="https://github.com/NISHANTH-KONCHADA/atelier" target="_blank" rel="noopener noreferrer">Source</a>
+                  </p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Project Explorer -->
+          <section id="builds" class="section" aria-labelledby="builds-heading">
+            <aside class="side-note side-note-left" aria-hidden="true">
+              <span class="side-note-text">Hover a row&#10;to preview</span>
+              <svg class="side-note-arrow" viewBox="0 0 72 52" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 4C8 22 24 41 59 38M50 30C53 34 57 37 61 38C57 40 53 42 49 46" />
+              </svg>
+            </aside>
+
+            <div class="section-heading section-heading-row">
+              <h2 id="builds-heading">More builds</h2>
+              <div class="filter-bar" role="tablist" aria-label="Filter builds">
+                <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-filter="all">All <span class="filter-count">8</span></button>
+                <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="apps">Web apps <span class="filter-count">6</span></button>
+                <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="cli">CLI &amp; demos <span class="filter-count">2</span></button>
+              </div>
+            </div>
+
+            <div class="explorer" id="explorer">
+              <!-- Folder 1: Web Apps -->
+              <div class="folder-group" data-group="apps">
+                <button type="button" class="folder-toggle" aria-expanded="true" aria-controls="folder-apps">
+                  <svg class="paper-folder" viewBox="0 0 48 40" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path class="pf-shadow" d="m4 7 15-2 5 5 17-1 2 5 3 1-6 21-33 1-3-5Z" transform="translate(1 2)" stroke-width="4" />
+                    <path class="pf-back" d="m4 7 15-2 5 5 17-1 2 5 3 1-6 21-33 1-3-5Z" stroke-width="1.2" />
+                    <path class="pf-tab" d="m8 10 9-1 3 3-12 1Z" stroke-width="0.8" />
+                    <path class="pf-front" d="M4 17 15 16 18 18 43 15 37 33 8 34Z" stroke-width="1.2" />
+                    <path class="pf-sticker" d="m12 21 10-1v4l-10 1Z" />
+                    <path class="pf-lines" d="m12 28 20-1m-20 3 14-1" stroke-width="0.8" />
+                  </svg>
+                  <span class="folder-label">Web apps &amp; sites</span>
+                  <span class="folder-meta">2026</span>
+                </button>
+
+                <div class="folder-panel" id="folder-apps" data-open="true">
+                  <ul class="build-list">
+                    <li class="build-row" data-category="apps">
+                      <a
+                        class="build-main"
+                        href="https://timeline.nkbuilds.live"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-preview-title="Timeline"
+                        data-preview-sub="Video editing portfolio for @nk.timeline — reels, shorts and long-form."
+                        data-preview-lang="HTML / CSS / JS"
+                        data-preview-host="timeline.nkbuilds.live"
+                        data-preview-img="/timeline/work/cut-01-product-launch.jpg"
+                      >
+                        <span class="build-title-wrap">
+                          <span class="build-name">Timeline</span>
+                          <span class="build-desc">Video editing portfolio for @nk.timeline — reels, shorts and long-form.</span>
+                        </span>
+                        <span class="build-lang">HTML</span>
+                        <span class="build-arrow" aria-hidden="true">↗</span>
+                      </a>
+                    </li>
+
+                    <li class="build-row" data-category="apps">
+                      <a
+                        class="build-main"
+                        href="https://pawmap.web.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-preview-title="PawMap"
+                        data-preview-sub="A shared live map for coordinating stray cat welfare."
+                        data-preview-lang="TypeScript"
+                        data-preview-host="pawmap.web.app"
+                      >
+                        <span class="build-title-wrap">
+                          <span class="build-name">PawMap</span>
+                          <span class="build-desc">A shared live map for coordinating stray cat welfare.</span>
+                        </span>
+                        <span class="build-lang">TS</span>
+                        <span class="build-arrow" aria-hidden="true">↗</span>
+                      </a>
+                      <a class="build-source" href="https://github.com/NISHANTH-KONCHADA/pawmap" target="_blank" rel="noopener noreferrer" aria-label="PawMap source code">Source</a>
+                    </li>
+
+                    <li class="build-row" data-category="apps">
+                      <a
+                        class="build-main"
+                        href="https://orbit-tasks-in-motion.vercel.app"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-preview-title="Orbit"
+                        data-preview-sub="Project management in the style of Jira, with AI task help."
+                        data-preview-lang="JavaScript"
+                        data-preview-host="orbit-tasks-in-motion.vercel.app"
+                      >
+                        <span class="build-title-wrap">
+                          <span class="build-name">Orbit</span>
+                          <span class="build-desc">Project management in the style of Jira, with AI task help.</span>
+                        </span>
+                        <span class="build-lang">JS</span>
+                        <span class="build-arrow" aria-hidden="true">↗</span>
+                      </a>
+                      <a class="build-source" href="https://github.com/NISHANTH-KONCHADA/orbit" target="_blank" rel="noopener noreferrer" aria-label="Orbit source code">Source</a>
+                    </li>
+
+                    <li class="build-row" data-category="apps">
+                      <a
+                        class="build-main"
+                        href="https://carbon-budget-frontend.web.app"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-preview-title="Carbon Budget"
+                        data-preview-sub="Log daily activities and see your carbon footprint."
+                        data-preview-lang="JavaScript"
+                        data-preview-host="carbon-budget-frontend.web.app"
+                      >
+                        <span class="build-title-wrap">
+                          <span class="build-name">Carbon Budget</span>
+                          <span class="build-desc">Log daily activities and see your carbon footprint.</span>
+                        </span>
+                        <span class="build-lang">JS</span>
+                        <span class="build-arrow" aria-hidden="true">↗</span>
+                      </a>
+                      <a class="build-source" href="https://github.com/NISHANTH-KONCHADA/carbon-budget" target="_blank" rel="noopener noreferrer" aria-label="Carbon Budget source code">Source</a>
+                    </li>
+
+                    <li class="build-row" data-category="apps">
+                      <a
+                        class="build-main"
+                        href="https://nextup-timetable.web.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-preview-title="NextUp"
+                        data-preview-sub="An offline-first timetable and task app."
+                        data-preview-lang="Vue"
+                        data-preview-host="nextup-timetable.web.app"
+                      >
+                        <span class="build-title-wrap">
+                          <span class="build-name">NextUp</span>
+                          <span class="build-desc">An offline-first timetable and task app.</span>
+                        </span>
+                        <span class="build-lang">Vue</span>
+                        <span class="build-arrow" aria-hidden="true">↗</span>
+                      </a>
+                      <a class="build-source" href="https://github.com/NISHANTH-KONCHADA/nextup" target="_blank" rel="noopener noreferrer" aria-label="NextUp source code">Source</a>
+                    </li>
+
+                    <li class="build-row" data-category="apps">
+                      <a
+                        class="build-main"
+                        href="https://linkdroppp.vercel.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-preview-title="LinkDrop"
+                        data-preview-sub="A personal link manager that keeps everything on your device."
+                        data-preview-lang="JavaScript"
+                        data-preview-host="linkdroppp.vercel.app"
+                      >
+                        <span class="build-title-wrap">
+                          <span class="build-name">LinkDrop</span>
+                          <span class="build-desc">A personal link manager that keeps everything on your device.</span>
+                        </span>
+                        <span class="build-lang">JS</span>
+                        <span class="build-arrow" aria-hidden="true">↗</span>
+                      </a>
+                      <a class="build-source" href="https://github.com/NISHANTH-KONCHADA/linkdrop" target="_blank" rel="noopener noreferrer" aria-label="LinkDrop source code">Source</a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Folder 2: CLI & Demos -->
+              <div class="folder-group" data-group="cli">
+                <button type="button" class="folder-toggle" aria-expanded="true" aria-controls="folder-cli">
+                  <svg class="paper-folder" viewBox="0 0 48 40" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path class="pf-shadow" d="m4 7 15-2 5 5 17-1 2 5 3 1-6 21-33 1-3-5Z" transform="translate(1 2)" stroke-width="4" />
+                    <path class="pf-back" d="m4 7 15-2 5 5 17-1 2 5 3 1-6 21-33 1-3-5Z" stroke-width="1.2" />
+                    <path class="pf-tab" d="m8 10 9-1 3 3-12 1Z" stroke-width="0.8" />
+                    <path class="pf-front" d="M4 17 15 16 18 18 43 15 37 33 8 34Z" stroke-width="1.2" />
+                    <path class="pf-sticker" d="m12 21 10-1v4l-10 1Z" />
+                    <path class="pf-lines" d="m12 28 20-1m-20 3 14-1" stroke-width="0.8" />
+                  </svg>
+                  <span class="folder-label">CLI &amp; experiments</span>
+                  <span class="folder-meta">2026</span>
+                </button>
+
+                <div class="folder-panel" id="folder-cli" data-open="true">
+                  <ul class="build-list">
+                    <li class="build-row" data-category="cli">
+                      <a
+                        class="build-main"
+                        href="https://nishanth-konchada.github.io/terminal-pet/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-preview-title="Terminal Pet"
+                        data-preview-sub="A virtual pet in your terminal that grows with your commits."
+                        data-preview-lang="Python"
+                        data-preview-host="nishanth-konchada.github.io/terminal-pet"
+                      >
+                        <span class="build-title-wrap">
+                          <span class="build-name">Terminal Pet</span>
+                          <span class="build-desc">A virtual pet in your terminal that grows with your commits.</span>
+                        </span>
+                        <span class="build-lang">Py</span>
+                        <span class="build-arrow" aria-hidden="true">↗</span>
+                      </a>
+                      <a class="build-source" href="https://github.com/NISHANTH-KONCHADA/terminal-pet" target="_blank" rel="noopener noreferrer" aria-label="Terminal Pet source code">Source</a>
+                    </li>
+
+                    <li class="build-row" data-category="cli">
+                      <a
+                        class="build-main"
+                        href="https://nishanth-konchada.github.io/TrieSuite/demo.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-preview-title="TrieSuite"
+                        data-preview-sub="Four real uses of a trie, from autocomplete to IP routing."
+                        data-preview-lang="Python"
+                        data-preview-host="nishanth-konchada.github.io/TrieSuite"
+                      >
+                        <span class="build-title-wrap">
+                          <span class="build-name">TrieSuite</span>
+                          <span class="build-desc">Four real uses of a trie, from autocomplete to IP routing.</span>
+                        </span>
+                        <span class="build-lang">Py</span>
+                        <span class="build-arrow" aria-hidden="true">↗</span>
+                      </a>
+                      <a class="build-source" href="https://github.com/NISHANTH-KONCHADA/TrieSuite" target="_blank" rel="noopener noreferrer" aria-label="TrieSuite source code">Source</a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Links / Blueprint 2x2 Grid -->
+          <section id="links" class="section" aria-labelledby="links-heading">
+            <aside class="side-note side-note-right" aria-hidden="true">
+              <span class="side-note-text">Press K to&#10;quick-jump</span>
+              <svg class="side-note-arrow" viewBox="0 0 72 52" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 4C8 22 24 41 59 38M50 30C53 34 57 37 61 38C57 40 53 42 49 46" />
+              </svg>
+            </aside>
+
+            <h2 id="links-heading" class="section-heading">Around the web</h2>
+
+            <div class="social-grid">
+              <a class="social-cell" href="https://nishanthkonchada.dev" target="_blank" rel="noopener noreferrer">
+                <span class="blueprint-bg" aria-hidden="true"></span>
+                <span class="social-inner">
+                  <span class="social-icon" aria-hidden="true">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="9" cy="9" r="6.75" />
+                      <path d="M2.5 9h13M9 2.25c1.8 2 2.75 4.25 2.75 6.75S10.8 13.75 9 15.75M9 2.25C7.2 4.25 6.25 6.5 6.25 9S7.2 13.75 9 15.75" />
+                    </svg>
+                  </span>
+                  <span class="social-meta">
+                    <span class="social-name">Portfolio</span>
+                    <span class="social-handle">nishanthkonchada.dev</span>
+                  </span>
+                  <span class="social-trail" aria-hidden="true">↗</span>
+                </span>
+              </a>
+
+              <a class="social-cell" href="https://github.com/NISHANTH-KONCHADA" target="_blank" rel="noopener noreferrer">
+                <span class="blueprint-bg" aria-hidden="true"></span>
+                <span class="social-inner">
+                  <span class="social-icon" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="currentColor">
+                      <path d="M8 1a7 7 0 0 0-2.21 13.64c.35.06.48-.15.48-.34v-1.2c-1.95.42-2.36-.94-2.36-.94-.32-.81-.78-1.03-.78-1.03-.64-.44.05-.43.05-.43.7.05 1.07.72 1.07.72.63 1.07 1.64.76 2.04.58.06-.45.24-.76.44-.94-1.56-.18-3.2-.78-3.2-3.47 0-.77.27-1.4.72-1.89-.07-.18-.31-.89.07-1.86 0 0 .59-.19 1.93.72a6.7 6.7 0 0 1 3.52 0c1.34-.91 1.93-.72 1.93-.72.38.97.14 1.68.07 1.86.45.49.72 1.12.72 1.89 0 2.7-1.64 3.29-3.21 3.46.25.22.48.65.48 1.31v1.94c0 .19.13.41.48.34A7 7 0 0 0 8 1Z" />
+                    </svg>
+                  </span>
+                  <span class="social-meta">
+                    <span class="social-name">GitHub</span>
+                    <span class="social-handle">@NISHANTH-KONCHADA</span>
+                  </span>
+                  <span class="social-trail" aria-hidden="true">↗</span>
+                </span>
+              </a>
+
+              <a class="social-cell" href="https://instagram.com/nk.timeline" target="_blank" rel="noopener noreferrer">
+                <span class="blueprint-bg" aria-hidden="true"></span>
+                <span class="social-inner">
+                  <span class="social-icon" aria-hidden="true">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2.5" y="2.5" width="13" height="13" rx="3.5" />
+                      <circle cx="9" cy="9" r="3" />
+                      <circle cx="12.75" cy="5.25" r="0.6" fill="currentColor" stroke="none" />
+                    </svg>
+                  </span>
+                  <span class="social-meta">
+                    <span class="social-name">Video edits</span>
+                    <span class="social-handle">@nk.timeline</span>
+                  </span>
+                  <span class="social-trail" aria-hidden="true">↗</span>
+                </span>
+              </a>
+
+              <button type="button" class="social-cell social-copy" id="copy-site-btn" data-copy="https://nkbuilds.live">
+                <span class="blueprint-bg" aria-hidden="true"></span>
+                <span class="social-inner">
+                  <span class="social-icon" aria-hidden="true">
+                    <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7.5 10.5a3.5 3.5 0 0 0 4.95 0l2.12-2.12a3.5 3.5 0 0 0-4.95-4.95L8.4 4.65" />
+                      <path d="M10.5 7.5a3.5 3.5 0 0 0-4.95 0L3.43 9.62a3.5 3.5 0 0 0 4.95 4.95l1.2-1.2" />
+                    </svg>
+                  </span>
+                  <span class="social-meta">
+                    <span class="social-name" id="copy-site-label">Share this page</span>
+                    <span class="social-handle">nkbuilds.live</span>
+                  </span>
+                  <span class="social-copy-right">
+                    <kbd>C</kbd>
+                    <svg class="copy-icon-idle" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.5" />
+                      <path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" />
+                    </svg>
+                    <svg class="copy-icon-done" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3.2 8.4 6.5 11.7 13 4.8" />
+                    </svg>
+                  </span>
+                </span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Live GitHub Activity (progressively hydrated from public GitHub API) -->
+          <section id="activity" class="section" aria-labelledby="activity-heading" hidden>
+            <h2 id="activity-heading" class="section-heading">Recent activity</h2>
+            <div class="section-pad activity-body">
+              <div class="activity-stats" id="activity-stats"></div>
+              <div class="heatmap-wrap">
+                <div class="heatmap" id="heatmap" role="img" aria-label="Recent public GitHub event activity"></div>
+                <div class="heatmap-legend">
+                  <span class="heatmap-caption" id="heatmap-caption">Public events from GitHub</span>
+                  <span class="heatmap-scale" aria-hidden="true">
+                    <span>Less</span>
+                    <i data-l="0"></i>
+                    <i data-l="1"></i>
+                    <i data-l="2"></i>
+                    <i data-l="3"></i>
+                    <i data-l="4"></i>
+                    <span>More</span>
+                  </span>
+                </div>
+              </div>
+              <div class="recent-pushes" id="recent-pushes"></div>
+            </div>
+          </section>
+
+          <!-- About -->
+          <section id="about" class="section" aria-labelledby="about-heading">
+            <h2 id="about-heading" class="section-heading serif-heading">
+              <span id="about-greeting">Hello there!</span>
+            </h2>
+            <div class="section-pad">
+              <ul class="about-list">
+                <li>
+                  <strong>I'm Nishanth. I build products</strong>
+                  <svg class="inline-doodle" viewBox="0 0 20 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1.5" y="2" width="17" height="12" rx="2.5" />
+                    <path d="M1.5 6h17" />
+                    <circle cx="4.5" cy="4" r="0.6" fill="currentColor" stroke="none" />
+                    <circle cx="7" cy="4" r="0.6" fill="currentColor" stroke="none" />
+                  </svg>
+                  from rough ideas into working apps you can actually open and try.
+                </li>
+                <li>
+                  <strong>I craft visuals and edits</strong>
+                  <svg class="inline-doodle" viewBox="0 0 20 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="1.5" y="2" width="17" height="12" rx="2.5" />
+                    <path d="M8 5.5l5 2.5-5 2.5z" />
+                  </svg>
+                  — tight interfaces here, reels, shorts and launch cuts over on <a class="underline-link" href="https://timeline.nkbuilds.live" target="_blank" rel="noopener noreferrer">Timeline</a>.
+                </li>
+                <li>
+                  <strong>This index stays plain on purpose</strong>
+                  <svg class="inline-doodle" viewBox="0 0 20 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 7 4 2.5l3.6 2.5M15 7l1-4.5-3.6 2.5" />
+                    <path d="M4.5 9c0-2.6 2.3-4.2 5.5-4.2s5.5 1.6 5.5 4.2-2.2 4.8-5.5 4.8S4.5 11.6 4.5 9Z" />
+                    <path d="M8 8.7v1M12 8.7v1" />
+                  </svg>
+                  : only live links, honest descriptions, and source code whenever it's public.
+                </li>
+              </ul>
+            </div>
+          </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+          <figure class="footer-quote">
+            <blockquote>“Build small, ship live, keep it honest.”</blockquote>
+            <figcaption>nkbuilds.live</figcaption>
+          </figure>
+
+          <div class="footer-bar">
+            <span>nk builds · Built by <a class="underline-link" href="https://nishanthkonchada.dev" target="_blank" rel="noopener noreferrer">Nishanth Konchada</a></span>
+            <button type="button" class="top-btn" id="back-to-top">Back to top ↑</button>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Desktop left-edge section rail -->
+    <nav class="section-rail" aria-label="Page sections" id="section-rail">
+      <a class="rail-item is-active" href="#top" data-rail="top" aria-label="Top"><span class="rail-dash"></span><span class="rail-tip">Top</span></a>
+      <a class="rail-item" href="#featured" data-rail="featured" aria-label="Latest build"><span class="rail-dash"></span><span class="rail-tip">Latest</span></a>
+      <a class="rail-item" href="#builds" data-rail="builds" aria-label="More builds"><span class="rail-dash"></span><span class="rail-tip">Builds</span></a>
+      <a class="rail-item" href="#links" data-rail="links" aria-label="Links"><span class="rail-dash"></span><span class="rail-tip">Links</span></a>
+      <a class="rail-item" href="#activity" data-rail="activity" aria-label="Activity" hidden><span class="rail-dash"></span><span class="rail-tip">Activity</span></a>
+      <a class="rail-item" href="#about" data-rail="about" aria-label="About"><span class="rail-dash"></span><span class="rail-tip">About</span></a>
+    </nav>
+
+    <!-- Soft bottom viewport fade -->
+    <div class="bottom-fade" aria-hidden="true"></div>
+
+    <!-- Floating paper preview card on desktop hover -->
+    <div class="preview-float" id="preview-float" aria-hidden="true">
+      <div class="preview-card" id="preview-card">
+        <div class="preview-media" id="preview-media">
+          <img id="preview-img" alt="" width="600" height="338" />
+          <div class="preview-placeholder" id="preview-placeholder">
+            <span class="preview-placeholder-host" id="preview-host"></span>
+            <span class="preview-placeholder-lang" id="preview-lang"></span>
+          </div>
         </div>
-      </section>
+        <div class="preview-meta">
+          <span class="preview-title" id="preview-title"></span>
+          <span class="preview-year">2026</span>
+        </div>
+        <p class="preview-sub" id="preview-sub"></p>
+      </div>
+    </div>
 
-      <section aria-labelledby="more">
-        <h2 id="more" class="section-title">More builds</h2>
-        <ul class="builds">
-          <li class="build">
-            <a class="build-name" href="https://pawmap.web.app/">PawMap</a>
-            <span class="build-text">A shared live map for coordinating stray cat welfare.</span>
-            <span class="build-lang">TypeScript</span>
-            <a class="build-source" href="https://github.com/NISHANTH-KONCHADA/pawmap">Source</a>
-          </li>
-          <li class="build">
-            <a class="build-name" href="https://orbit-tasks-in-motion.vercel.app">Orbit</a>
-            <span class="build-text">Project management in the style of Jira, with AI task help.</span>
-            <span class="build-lang">JavaScript</span>
-            <a class="build-source" href="https://github.com/NISHANTH-KONCHADA/orbit">Source</a>
-          </li>
-          <li class="build">
-            <a class="build-name" href="https://carbon-budget-frontend.web.app">Carbon Budget</a>
-            <span class="build-text">Log daily activities and see your carbon footprint.</span>
-            <span class="build-lang">JavaScript</span>
-            <a class="build-source" href="https://github.com/NISHANTH-KONCHADA/carbon-budget">Source</a>
-          </li>
-          <li class="build">
-            <a class="build-name" href="https://nextup-timetable.web.app/">NextUp</a>
-            <span class="build-text">An offline-first timetable and task app.</span>
-            <span class="build-lang">Vue</span>
-            <a class="build-source" href="https://github.com/NISHANTH-KONCHADA/nextup">Source</a>
-          </li>
-          <li class="build">
-            <a class="build-name" href="https://linkdroppp.vercel.app/">LinkDrop</a>
-            <span class="build-text">A personal link manager that keeps everything on your device.</span>
-            <span class="build-lang">JavaScript</span>
-            <a class="build-source" href="https://github.com/NISHANTH-KONCHADA/linkdrop">Source</a>
-          </li>
-          <li class="build">
-            <a class="build-name" href="https://nishanth-konchada.github.io/terminal-pet/">Terminal Pet</a>
-            <span class="build-text">A virtual pet in your terminal that grows with your commits.</span>
-            <span class="build-lang">Python</span>
-            <a class="build-source" href="https://github.com/NISHANTH-KONCHADA/terminal-pet">Source</a>
-          </li>
-          <li class="build">
-            <a class="build-name" href="https://nishanth-konchada.github.io/TrieSuite/demo.html">TrieSuite</a>
-            <span class="build-text">Four real uses of a trie, from autocomplete to IP routing.</span>
-            <span class="build-lang">Python</span>
-            <a class="build-source" href="https://github.com/NISHANTH-KONCHADA/TrieSuite">Source</a>
-          </li>
-        </ul>
-      </section>
-    </main>
+    <!-- Command Palette (Ctrl+K / Cmd+K) -->
+    <dialog class="palette" id="palette" aria-label="Quick navigation">
+      <div class="palette-box">
+        <div class="palette-head">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.25" />
+            <path d="m13 13-2.9-2.9" />
+          </svg>
+          <input type="text" id="palette-input" placeholder="Jump to a build, section, or action…" autocomplete="off" spellcheck="false" aria-label="Search commands" />
+          <kbd class="palette-esc">ESC</kbd>
+        </div>
+        <div class="palette-list" id="palette-list" role="listbox"></div>
+      </div>
+    </dialog>
 
-    <footer class="foot">
-      <span>nk builds</span>
-      <span>Built by <a href="https://nishanthkonchada.dev">Nishanth Konchada</a></span>
-    </footer>
+    <!-- Copy toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
     <script src="/vendor/gsap.min.js"></script>
     <script src="/vendor/ScrollTrigger.min.js"></script>
     <script src="/vendor/lenis.min.js"></script>
