@@ -416,10 +416,15 @@ function getCommands() {
     })),
   ]
 
+  const games = [
+    { group: 'Games', label: 'ATS Boss Fight', meta: 'Play ↗', href: 'https://nishanth-konchada.github.io/ats-boss-fight/', external: true },
+  ]
+
   const sections = [
     { group: 'Sections', label: 'Top', meta: '#top', target: '#top' },
     { group: 'Sections', label: 'Latest build', meta: '#featured', target: '#featured' },
     { group: 'Sections', label: 'More builds', meta: '#builds', target: '#builds' },
+    { group: 'Sections', label: 'Games', meta: '#games', target: '#games' },
     { group: 'Sections', label: 'Around the web', meta: '#links', target: '#links' },
     ...(!document.getElementById('activity')?.hidden
       ? [{ group: 'Sections', label: 'Recent activity', meta: '#activity', target: '#activity' }]
@@ -442,7 +447,7 @@ function getCommands() {
     { group: 'Actions', label: 'Open GitHub', meta: '@NISHANTH-KONCHADA', href: `https://github.com/${GITHUB_USER}`, external: true },
   ]
 
-  return [...builds, ...sections, ...actions]
+  return [...builds, ...games, ...sections, ...actions]
 }
 
 function runCommand(cmd) {
@@ -768,7 +773,7 @@ if (!reducedMotion && window.gsap && window.ScrollTrigger && window.Lenis) {
     clearProps: 'transform,opacity',
   })
 
-  window.gsap.utils.toArray('.featured-card, .folder-group, .social-grid, .about-list').forEach((el) => {
+  window.gsap.utils.toArray('.featured-card, .folder-group, .game-card, .social-grid, .about-list').forEach((el) => {
     window.gsap.from(el, {
       y: 20,
       opacity: 0,

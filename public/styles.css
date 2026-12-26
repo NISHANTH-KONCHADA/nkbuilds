@@ -1254,6 +1254,99 @@ html.dark .preview-card {
   line-height: 1.4;
 }
 
+/* ---------- Games ---------- */
+
+.game-card {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 22px;
+  align-items: stretch;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.game-poster {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 180px;
+  padding: 16px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    border-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.game-poster:hover {
+  border-color: var(--accent-ring);
+  transform: translateY(-2px);
+}
+
+.game-poster-kicker,
+.game-poster-meta {
+  position: relative;
+  z-index: 1;
+  font: 600 10.5px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.game-poster-meta {
+  color: var(--accent);
+}
+
+.game-poster-title {
+  position: relative;
+  z-index: 1;
+  font-size: 30px;
+  font-weight: 760;
+  letter-spacing: -0.045em;
+  line-height: 0.96;
+  color: var(--text);
+}
+
+.game-poster-title em {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+}
+
+.game-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.game-info .featured-head h3 {
+  font-size: 26px;
+}
+
+.status-pill-game {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .game-card {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .game-poster {
+    min-height: 140px;
+  }
+}
+
 /* ---------- 2x2 Blueprint Links Grid ---------- */
 
 .social-grid {
