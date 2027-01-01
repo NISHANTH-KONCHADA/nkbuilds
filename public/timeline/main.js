@@ -344,6 +344,7 @@ function getCommands() {
         showToast(document.documentElement.classList.contains('light') ? 'Light mode' : 'Dark mode')
       },
     },
+    { group: 'Actions', label: 'Book a free call', meta: 'Email ↗', href: 'mailto:contactnishanthk@gmail.com?subject=Free%20Discovery%20Call%20%E2%80%94%20Brand%20%26%20Content', external: true },
     { group: 'Actions', label: 'Copy email', meta: 'C', run: copyEmail },
     { group: 'Actions', label: 'Open Frame.io reel', meta: 'External ↗', href: 'https://next.frame.io/share/443f598a-1536-46ca-a455-b9110f78ed36/', external: true },
     { group: 'Actions', label: 'DM @nk.timeline', meta: 'Instagram ↗', href: 'https://instagram.com/nk.timeline', external: true },
