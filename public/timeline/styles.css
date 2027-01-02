@@ -533,6 +533,35 @@ button {
   line-height: 1.62;
 }
 
+/* ---------- Why choose me ---------- */
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 48px;
+  border-top: 1px solid var(--rule);
+}
+
+.why-item {
+  padding: 26px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.why-item h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 27px;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.why-item p {
+  color: var(--ink-muted);
+  font-size: 14.5px;
+  line-height: 1.62;
+}
+
 /* ---------- Process ---------- */
 
 .process-grid {
@@ -751,6 +780,7 @@ button {
 
   .work-grid,
   .service-grid,
+  .why-grid,
   .process-grid {
     grid-template-columns: 1fr;
   }
