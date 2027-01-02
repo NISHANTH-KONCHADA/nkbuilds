@@ -22,14 +22,14 @@
 }
 
 :root {
-  --ground: #1c1f23;
-  --surface: #24282e;
-  --surface-hover: #2c3138;
-  --rule: rgba(244, 241, 236, 0.085);
-  --rule-strong: rgba(244, 241, 236, 0.16);
-  --ink: #f4f1ec;
-  --ink-muted: #989ca4;
-  --ink-faint: #6f747d;
+  --ground: #000000;
+  --surface: #0b0b0b;
+  --surface-hover: #141414;
+  --rule: rgba(255, 255, 255, 0.085);
+  --rule-strong: rgba(255, 255, 255, 0.16);
+  --ink: #f5f2ed;
+  --ink-muted: #9b9994;
+  --ink-faint: #6c6a66;
   --ember: #ee4504;
   --tangerine: #fc5506;
   --amber: #faa240;
@@ -51,12 +51,26 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   background: var(--ground);
   color: var(--ink);
   font: 400 15.5px/1.62 var(--sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(56rem 34rem at 50% -10%, rgba(252, 85, 6, 0.24), transparent 64%),
+    radial-gradient(36rem 42rem at -8% 42%, rgba(238, 69, 4, 0.12), transparent 66%),
+    radial-gradient(38rem 44rem at 108% 68%, rgba(250, 162, 64, 0.1), transparent 68%),
+    radial-gradient(48rem 30rem at 50% 108%, rgba(252, 85, 6, 0.18), transparent 66%);
 }
 
 h1,
@@ -127,9 +141,9 @@ button {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(28, 31, 35, 0.86);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -410,10 +424,10 @@ button {
   aspect-ratio: 16 / 10;
   border-radius: 14px;
   overflow: hidden;
-  background: #14171a;
+  background: #080808;
   box-shadow:
     inset 0 0 0 1px var(--rule),
-    0 18px 40px -24px rgba(0, 0, 0, 0.72);
+    0 20px 44px -22px rgba(0, 0, 0, 0.85);
 }
 
 .work-video {
@@ -443,10 +457,10 @@ button {
   height: 44px;
   padding: 13px 11px 13px 15px;
   border-radius: 50%;
-  background: rgba(28, 31, 35, 0.8);
+  background: rgba(0, 0, 0, 0.78);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
   transition: background 0.18s var(--ease), transform 0.18s var(--ease);
 }
 
@@ -492,13 +506,15 @@ button {
 .service-item {
   padding: 28px 28px 30px;
   border-radius: 16px;
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   box-shadow: inset 0 0 0 1px var(--rule);
   transition: box-shadow 0.2s var(--ease), background 0.2s var(--ease);
 }
 
 .service-item:hover {
-  background: var(--surface-hover);
+  background: rgba(255, 255, 255, 0.055);
   box-shadow: inset 0 0 0 1px var(--rule-strong);
 }
 
@@ -655,14 +671,14 @@ button {
   padding: 0;
   border: 1px solid var(--rule-strong);
   border-radius: 14px;
-  background: #14171a;
+  background: #080808;
   color: var(--ink);
   overflow: hidden;
-  box-shadow: 0 32px 96px -20px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 32px 96px -20px rgba(0, 0, 0, 0.9);
 }
 
 .player::backdrop {
-  background: rgba(14, 16, 19, 0.82);
+  background: rgba(0, 0, 0, 0.84);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
